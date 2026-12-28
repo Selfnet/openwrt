@@ -662,6 +662,10 @@ define Device/huawei_ap4050dn
 	IMAGE_SIZE := 51200k
 	DEVICE_PACKAGES := ipq-wifi-huawei_ap4050dn
 	KERNEL = kernel-bin | lzma | fit lzma $$(KDIR)/image-$$(DEVICE_DTS).dtb
+	LOADER_FLASH_OFFS := 0x780000
+	LOADER_WATCHDOG_GPIO := 3
+	ARTIFACTS := loader.uImage
+	ARTIFACT/loader.uImage := loader-flash | uImage none | pad-to 512k | check-size 512k
 	IMAGE/sysupgrade.bin := append-kernel | append-rootfs | pad-rootfs | check-size | append-metadata
 endef
 TARGET_DEVICES += huawei_ap4050dn
